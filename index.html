@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khu Rừng Số — Trần Vũ Phong (26001101) | Digital Portfolio</title>
+
+  <!-- Google Fonts hỗ trợ tiếng Việt đầy đủ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       1. BẢNG MÀU RỪNG ĐÊM / GIẤY NHẬT KÝ (DARK / LIGHT MODE)
+       ===================================================================== */
+    :root {
+      --bg-deep: #0d1e15;
+      --bg-surface: #132a1e;
+      --bg-card: #1a3827;
+      --bg-card-alt: #142c1f;
+      --border-moss: #2e5940;
+      --accent-moss: #5c9466;
+      --accent-leaf: #8bc377;
+      --amber: #e8b04b;
+      --lantern: #f5d57f;
+      --text-main: #f4ede1;
+      --text-muted: #b0c4b1;
+      --nav-bg: rgba(13, 30, 21, 0.92);
+      --code-bg: #08140d;
+      --shadow-soft: 0 14px 32px -14px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="light"] {
+      --bg-deep: #f5efe4;
+      --bg-surface: #ebe1d0;
+      --bg-card: #fcf8f0;
+      --bg-card-alt: #f0e6d5;
+      --border-moss: rgba(45, 106, 79, 0.28);
+      --accent-moss: #2d6a4f;
+      --accent-leaf: #2d6a4f;
+      --amber: #a86e18;
+      --lantern: #8a570e;
+      --text-main: #14281d;
+      --text-muted: #425d4e;
+      --nav-bg: rgba(245, 239, 228, 0.94);
+      --code-bg: #152b20;
+      --shadow-soft: 0 12px 28px -14px rgba(20, 40, 29, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    /* =====================================================================
+       2. SPA 3 TRANG RIÊNG BIỆT (.page-view.active)
+       ===================================================================== */
+    .page-view {
+      display: none;
+      opacity: 0;
+    }
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.38s ease forwards;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       3. CANVAS ĐOM ĐÓM, GOD RAYS & COMPONENT RỪNG SÂU
+       ===================================================================== */
+    #firefly-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .god-rays {
+      background:
+        conic-gradient(from 155deg at 80% -10%, rgba(245, 213, 127, 0.14) 0deg, transparent 16deg, rgba(139, 195, 119, 0.1) 28deg, transparent 48deg, rgba(245, 213, 127, 0.12) 64deg, transparent 85deg);
+      pointer-events: none;
+    }
+
+    .forest-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-moss);
+    }
+
+    .nav-tab {
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-tab:hover {
+      color: var(--lantern);
+      background-color: rgba(232, 176, 75, 0.08);
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #e8b04b 0%, #cf9027 100%);
+      color: #0d1e15;
+      font-weight: 700;
+      box-shadow: 0 4px 14px -4px rgba(232, 176, 75, 0.55);
+    }
+
+    .forest-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-moss);
+      box-shadow: var(--shadow-soft);
+      transition: border-color 0.25s ease, background-color 0.3s ease;
+    }
+    .forest-card:hover { border-color: rgba(232, 176, 75, 0.52); }
+
+    .forest-card-alt {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-moss);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #e8b04b 0%, #cf9027 100%);
+      color: #0d1e15;
+      font-weight: 600;
+      box-shadow: 0 6px 18px -6px rgba(232, 176, 75, 0.5);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-amber:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-moss {
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-moss);
+      transition: all 0.2s ease;
+    }
+    .btn-moss:hover { border-color: var(--amber); color: var(--lantern); }
+
+    .btn-drive {
+      background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+      color: #f4ede1;
+      border: 1px solid #8bc377;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn-drive:hover {
+      background: linear-gradient(135deg, #3a7d5e 0%, #245740 100%);
+      border-color: #f5d57f;
+      transform: translateY(-1px);
+    }
+
+    .wood-badge {
+      background: linear-gradient(135deg, #5f371e 0%, #834b28 55%, #522f18 100%);
+      color: #fdf6e9;
+      border: 1px solid #b57b4e;
+    }
+
+    .code-surface {
+      background-color: var(--code-bg);
+      color: #e6f2e2;
+      border: 1px solid #2e5940;
+    }
+
+    .txt-main { color: var(--text-main); }
+    .txt-muted { color: var(--text-muted); }
+    .txt-amber { color: var(--amber); }
+    .txt-lantern { color: var(--lantern); }
+    .txt-leaf { color: var(--accent-leaf); }
+
+    /* Bản đồ hành trình SVG */
+    .trail-node { cursor: pointer; }
+    .trail-node:hover .node-circle {
+      filter: drop-shadow(0 0 10px rgba(245, 213, 127, 0.92));
+      stroke: #f5d57f;
+    }
+
+    #map-tooltip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      background: #0d1e15;
+      color: #f4ede1;
+      border: 1px solid #e8b04b;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      max-width: 245px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Infographic & Lightbox */
+    .info-trigger {
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .info-trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    #lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 15, 10, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #lightbox-modal.open { display: flex; }
+
+    .print-url { display: none; }
+    .print-only-header { display: none; }
+
+    /* =====================================================================
+       4. IN / XUẤT PDF (@media print) — HIỆN ĐỦ CẢ 3 TRANG LIÊN TIẾP
+       ===================================================================== */
+    @media print {
+      @page { size: A4; margin: 12mm; }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 9.5pt !important;
+      }
+
+      #firefly-canvas,
+      .forest-nav,
+      #map-tooltip,
+      #lightbox-modal,
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #14281d;
+        padding-bottom: 6px;
+        margin-bottom: 14px;
+        font-size: 9.5pt;
+        color: #111827 !important;
+      }
+
+      /* Hiển thị đủ cả 3 trang SPA khi in */
+      .page-view {
+        display: block !important;
+        opacity: 1 !important;
+        animation: none !important;
+      }
+
+      .print-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .forest-card, .forest-card-alt, .code-surface {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #9ca3af !important;
+        box-shadow: none !important;
+      }
+
+      .txt-main, .txt-muted, .txt-amber, .txt-lantern, .txt-leaf {
+        color: #111827 !important;
+      }
+
+      .hero-box {
+        background: #f3f4f6 !important;
+        border: 1px solid #9ca3af !important;
+        color: #111827 !important;
+        min-height: auto !important;
+        padding: 18px !important;
+      }
+      .hero-box * { color: #111827 !important; }
+
+      .btn-drive {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #374151 !important;
+      }
+
+      .print-url {
+        display: block !important;
+        font-size: 7.4pt;
+        color: #374151 !important;
+        word-break: break-all;
+        margin-top: 4px;
+      }
+
+      /* Mở rộng toàn bộ dự án, tab, bảng khi in */
+      .project-card { display: block !important; }
+      .prompt-task-panel { display: block !important; margin-bottom: 10px !important; }
+      #mofs-tbody tr { display: table-row !important; }
+      details > div, details > ol { display: block !important; }
+
+      #trail-map-svg {
+        background: #f9fafb !important;
+        border: 1px solid #374151 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Canvas đom đóm phát sáng bay nhẹ -->
+  <canvas id="firefly-canvas" aria-hidden="true"></canvas>
+
+  <!-- Tooltip bản đồ -->
+  <div id="map-tooltip"></div>
+
+  <!-- Header chỉ hiện khi in PDF -->
+  <div class="print-only-header">
+    <strong>Khu Rừng Số — Digital Portfolio</strong> | <strong>Trần Vũ Phong</strong> · MSV: <strong>26001101</strong> · K71 Cử nhân Khoa học Tài năng Hóa học (HUS – ĐHQGHN) · <strong>26001101@hus.edu.vn</strong>
+  </div>
+
+  <!-- =====================================================================
+       HEADER CỐ ĐỊNH — ĐIỀU HƯỚNG 3 TRANG RIÊNG BIỆT
+       ===================================================================== -->
+  <header class="forest-nav sticky top-0 z-40 w-full no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo bấm về Trang 1 -->
+      <a href="#gioi-thieu" onclick="event.preventDefault(); navigatePage('gioi-thieu')" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center bg-[#1a3827] border border-[#8bc377]/60 group-hover:border-[#e8b04b] transition">
+          <svg class="w-5 h-5 text-[#f5d57f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <div class="hidden sm:block leading-tight">
+          <div class="font-display font-bold text-base txt-main">Khu Rừng Số</div>
+          <div class="text-[10px] txt-muted font-mono-code">Trần Vũ Phong · 26001101</div>
+        </div>
+      </a>
+
+      <!-- 3 Tab Trang Độc Lập -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1" aria-label="Điều hướng 3 trang">
+        <button id="tab-gioi-thieu" onclick="navigatePage('gioi-thieu')" class="nav-tab active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">1. Giới thiệu</button>
+        <button id="tab-du-an" onclick="navigatePage('du-an')" class="nav-tab px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">2. Các dự án</button>
+        <button id="tab-tong-ket" onclick="navigatePage('tong-ket')" class="nav-tab px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">3. Tổng kết</button>
+      </nav>
+
+      <!-- Bên phải chỉ có nút Sáng/Tối và Xuất PDF -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-theme" onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối" class="btn-moss w-9 h-9 rounded-xl text-sm flex items-center justify-center">☀️</button>
+        <button onclick="window.print()" title="In / Xuất báo cáo PDF" class="btn-amber px-3 py-2 rounded-xl text-xs flex items-center gap-1.5">
+          <span>📄</span><span class="hidden sm:inline">Xuất PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+
+    <!-- ===================================================================
+         TRANG 1: GIỚI THIỆU (#gioi-thieu)
+         =================================================================== -->
+    <section id="page-gioi-thieu" class="page-view active pt-6">
+
+      <!-- Hero rừng sâu với SVG núi rừng, tán cây nhiều tầng & god rays -->
+      <div class="hero-box relative rounded-3xl overflow-hidden border border-[#2e5940] shadow-2xl min-h-[300px] flex items-center" style="background: radial-gradient(circle at 78% 15%, #1a3827 0%, #132a1e 50%, #0d1e15 100%);">
+        <!-- Tia nắng xuyên tán lá (God Rays) -->
+        <div class="god-rays absolute inset-0 no-print"></div>
+
+        <!-- Lớp núi rừng & tán cây SVG nhiều tầng -->
+        <svg class="no-print absolute bottom-0 left-0 w-full h-48 pointer-events-none opacity-55" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0,180 L190,90 L380,148 L590,56 L810,126 L1040,42 L1260,122 L1440,68 L1440,220 L0,220 Z" fill="#1e442f" />
+          <path d="M0,188 C260,115 510,188 820,130 C1100,78 1285,155 1440,112 L1440,220 L0,220 Z" fill="#132a1e" />
+          <path d="M0,200 C320,152 620,210 980,162 C1210,130 1350,175 1440,154 L1440,220 L0,220 Z" fill="#0d1e15" />
+          <!-- Tán thông -->
+          <polygon points="88,185 112,102 136,185" fill="#0d1e15" />
+          <polygon points="130,192 150,122 170,192" fill="#142c1f" />
+          <polygon points="1248,164 1278,74 1308,164" fill="#0d1e15" />
+          <polygon points="1310,174 1335,104 1360,174" fill="#142c1f" />
+        </svg>
+
+        <div class="relative z-10 px-6 sm:px-10 py-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3 border border-[#e8b04b]/50 bg-[#0d1e15]/75 text-[#f5d57f]">
+            <span>🌿</span> Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo · HUS – ĐHQGHN
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#f4ede1] leading-tight mb-3">
+            Khu Rừng Số — Nhật Ký Thám Hiểm
+          </h1>
+          <p class="text-sm sm:text-base text-[#dbe6dc] leading-relaxed mb-5">
+            Hành trình tổng hợp 6 trạm thực hành công nghệ số và trí tuệ nhân tạo của sinh viên Hóa học Tài năng — từ quản trị tệp tin, thẩm định tài liệu khoa học MOFs đến sáng tạo và ứng dụng AI có trách nhiệm.
+          </p>
+          <div class="flex flex-wrap gap-2.5 no-print">
+            <button onclick="scrollToId('ban-do-rung')" class="btn-amber px-4 py-2.5 rounded-xl text-xs sm:text-sm">🗺️ Xem Bản đồ Hành trình</button>
+            <button onclick="navigatePage('du-an')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#1a3827] text-[#f4ede1] border border-[#2e5940] hover:border-[#e8b04b] transition">🌲 Mở Trang Các dự án →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ hồ sơ sinh viên gọn đẹp -->
+      <div class="forest-card rounded-3xl p-5 sm:p-6 mt-6 print-avoid-break">
+        <div class="inline-block wood-badge px-2.5 py-0.5 rounded-lg text-[11px] font-semibold mb-4">🪪 Trại Gốc · Hồ sơ nhà thám hiểm</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 flex items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl overflow-hidden border-2 border-[#e8b04b] bg-[#0d1e15] flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-full h-full">
+                <rect width="64" height="64" fill="#132a1e"/>
+                <circle cx="32" cy="32" r="24" fill="#1a3827" stroke="#8bc377" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <path d="M27 17h10v6l10 21a3 3 0 0 1-2.7 4.3H19.7A3 3 0 0 1 17 44l10-21v-6z" fill="none" stroke="#f5d57f" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M22.5 39h19l3.2 6.5a1 1 0 0 1-.9 1.4H20.2a1 1 0 0 1-.9-1.4L22.5 39z" fill="#5c9466" opacity="0.85"/>
+                <circle cx="29" cy="33" r="1.8" fill="#f5d57f"/>
+                <circle cx="35" cy="29" r="1.3" fill="#8bc377"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold txt-main">Trần Vũ Phong</h2>
+              <div class="font-mono-code text-xs txt-lantern mt-0.5">MSV: 26001101</div>
+              <div class="text-xs txt-muted mt-0.5">K71 Cử nhân Khoa học Tài năng Hóa học</div>
+              <div class="text-xs txt-muted">Trường ĐH Khoa học Tự nhiên (HUS), ĐHQGHN</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="forest-card-alt rounded-xl p-3">
+              <div class="txt-muted mb-0.5">📧 Email học vụ</div>
+              <a href="mailto:26001101@hus.edu.vn" class="font-mono-code txt-lantern underline font-semibold">26001101@hus.edu.vn</a>
+            </div>
+            <div class="forest-card-alt rounded-xl p-3">
+              <div class="txt-muted mb-0.5">🌿 Sở thích</div>
+              <div class="txt-main leading-relaxed">Nghiên cứu vật liệu hóa học, trekking rừng sâu, game phiêu lưu tự sự, nhiếp ảnh thiên nhiên.</div>
+            </div>
+            <div class="sm:col-span-2 forest-card-alt rounded-xl p-3">
+              <div class="txt-muted mb-0.5">🎯 Mục tiêu học tập</div>
+              <div class="txt-main leading-relaxed">Làm chủ kỹ năng quản trị số, khai thác tài liệu khoa học và ứng dụng AI có trách nhiệm trong học tập – nghiên cứu Hóa học.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bản đồ hành trình rừng sâu tương tác SVG -->
+      <div id="ban-do-rung" class="forest-card rounded-3xl p-5 sm:p-6 mt-6 print-avoid-break">
+        <div class="mb-3">
+          <div class="inline-block wood-badge px-2.5 py-0.5 rounded-lg text-[11px] font-semibold mb-1">🗺️ Bản Đồ Hành Trình</div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold txt-main">Lộ Trình Tuần Tự 6 Trạm Đến Đỉnh Núi</h2>
+          <p class="text-xs txt-muted mt-0.5">
+            Trại Gốc → Trạm 1 → Trạm 2 → Trạm 3 → Trạm 4 → Trạm 5 → Trạm 6 → Đỉnh Núi. Bấm vào bất kỳ trạm nào để mở ngay trang và dự án tương ứng.
+          </p>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-1">
+          <svg id="trail-map-svg" viewBox="0 0 1000 480" class="w-full min-w-[740px] h-auto rounded-2xl border border-[#2e5940]" style="background: linear-gradient(180deg, #0d1e15 0%, #1a3827 55%, #132a1e 100%);">
+            <defs>
+              <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="7" refY="3.5" orient="auto">
+                <polygon points="0 0, 8 3.5, 0 7" fill="#e8b04b" />
+              </marker>
+            </defs>
+
+            <!-- Đường đồng mức nền -->
+            <path d="M-20,120 Q220,72 480,115 T1020,85" fill="none" stroke="#8bc377" stroke-opacity="0.14" stroke-width="1.5"/>
+            <path d="M-20,260 Q280,210 560,265 T1020,230" fill="none" stroke="#8bc377" stroke-opacity="0.14" stroke-width="1.5"/>
+            <path d="M-20,390 Q260,340 540,395 T1020,360" fill="none" stroke="#8bc377" stroke-opacity="0.14" stroke-width="1.5"/>
+
+            <!-- 7 chặng nối tuần tự chính xác: Trạm 5 -> Trạm 6 -> Đỉnh Núi -->
+            <g fill="none" stroke="#e8b04b" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round">
+              <path d="M 90 415 Q 152 372 225 365" marker-end="url(#arrow-gold)" />
+              <path d="M 225 365 Q 296 410 370 410" marker-end="url(#arrow-gold)" />
+              <path d="M 370 410 Q 456 382 505 305" marker-end="url(#arrow-gold)" />
+              <path d="M 505 305 Q 465 218 355 205" marker-end="url(#arrow-gold)" />
+              <path d="M 355 205 Q 455 148 560 185" marker-end="url(#arrow-gold)" />
+              <path d="M 560 185 Q 655 228 750 210" marker-end="url(#arrow-gold)" />
+              <path d="M 750 210 Q 832 172 885 80" marker-end="url(#arrow-gold)" />
+            </g>
+
+            <!-- Các nút trạm tương tác chuyển trang -->
+            <g>
+              <g class="trail-node" onclick="navigatePage('gioi-thieu')" onmouseenter="showMapTip(event, 'Trại Gốc (Trang 1)', 'Hồ sơ Trần Vũ Phong & mục tiêu học tập')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="90" cy="415" r="24" fill="#132a1e" stroke="#f5d57f" stroke-width="3"/>
+                <text x="90" y="422" text-anchor="middle" font-size="18">⛺</text>
+                <text x="90" y="458" text-anchor="middle" fill="#f5d57f" font-size="12" font-weight="700">Trại Gốc</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(1)" onmouseenter="showMapTip(event, 'Trạm 1 · Bài 1', 'Quản lý Tệp tin & Thư mục trên Windows')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="225" cy="365" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="225" y="371" text-anchor="middle" font-size="16">🗂️</text>
+                <text x="225" y="332" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 1</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(2)" onmouseenter="showMapTip(event, 'Trạm 2 · Bài 2', 'Thu thập & Đánh giá Tài liệu Học thuật (MOFs)')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="370" cy="410" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="370" y="416" text-anchor="middle" font-size="16">🔎</text>
+                <text x="370" y="452" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 2</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(3)" onmouseenter="showMapTip(event, 'Trạm 3 · Bài 3', 'Kỹ thuật Prompt Engineering (C.A.R.E)')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="505" cy="305" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="505" y="311" text-anchor="middle" font-size="16">✨</text>
+                <text x="505" y="346" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 3</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(4)" onmouseenter="showMapTip(event, 'Trạm 4 · Bài 4', 'Hợp tác Trực tuyến & Quản lý Dự án Nhóm')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="355" cy="205" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="355" y="211" text-anchor="middle" font-size="16">🤝</text>
+                <text x="355" y="170" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 4</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(5)" onmouseenter="showMapTip(event, 'Trạm 5 · Bài 5', 'Infographic AI tạo sinh: Công cụ hay cạm bẫy?')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="560" cy="185" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="560" y="191" text-anchor="middle" font-size="16">🎨</text>
+                <text x="560" y="150" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 5</text>
+              </g>
+              <g class="trail-node" onclick="goToStation(6)" onmouseenter="showMapTip(event, 'Trạm 6 · Bài 6', 'Sử dụng AI Có Trách nhiệm & Đạo đức Học thuật')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="750" cy="210" r="22" fill="#132a1e" stroke="#8bc377" stroke-width="3"/>
+                <text x="750" y="216" text-anchor="middle" font-size="16">🛡️</text>
+                <text x="750" y="252" text-anchor="middle" fill="#f4ede1" font-size="12" font-weight="700">Trạm 6</text>
+              </g>
+              <g class="trail-node" onclick="navigatePage('tong-ket')" onmouseenter="showMapTip(event, 'Đỉnh Núi (Trang 3)', 'Tổng kết hành trình, 4 năng lực & Cam kết liêm chính')" onmouseleave="hideMapTip()">
+                <circle class="node-circle" cx="885" cy="80" r="26" fill="#834b28" stroke="#f5d57f" stroke-width="3.5"/>
+                <text x="885" y="87" text-anchor="middle" font-size="19">🚩</text>
+                <text x="885" y="38" text-anchor="middle" fill="#f5d57f" font-size="13" font-weight="700">Đỉnh Núi</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Điều hướng cuối Trang 1 -->
+      <div class="mt-7 flex justify-end no-print">
+        <button onclick="navigatePage('du-an')" class="btn-amber px-5 py-3 rounded-2xl text-sm flex items-center gap-2">
+          <span>Khám phá 6 Dự án (Trang 2)</span><span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRANG 2: CÁC DỰ ÁN (#du-an)
+         =================================================================== -->
+    <section id="page-du-an" class="page-view pt-6 print-break-before">
+
+      <!-- Tiêu đề Trang 2 & Thanh lọc nhanh 6 trạm -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="inline-block wood-badge px-3 py-1 rounded-lg text-xs font-semibold mb-1.5">🌲 Trang 2 · Các Dự Án</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold txt-main">Hành Trình 6 Trạm Dự Án</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 no-print" aria-label="Lọc theo trạm">
+          <button onclick="filterStations('all')" data-st="all" class="st-btn btn-amber px-3 py-1.5 rounded-xl text-xs">Tất cả</button>
+          <button onclick="filterStations('1')" data-st="1" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 1</button>
+          <button onclick="filterStations('2')" data-st="2" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 2</button>
+          <button onclick="filterStations('3')" data-st="3" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 3</button>
+          <button onclick="filterStations('4')" data-st="4" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 4</button>
+          <button onclick="filterStations('5')" data-st="5" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 5</button>
+          <button onclick="filterStations('6')" data-st="6" class="st-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Trạm 6</button>
+        </div>
+      </div>
+
+      <div class="space-y-7">
+
+        <!-- TRẠM 1 -->
+        <article id="tram-1" data-station="1" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 1 · BÀI 1</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Quản lý Tệp tin &amp; Thư mục trên Windows</h3>
+            </div>
+            <div>
+              <a href="https://docs.google.com/document/d/1HxiVfnMkhIc5C5K9JCx7rTZGFasZo7NO/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://docs.google.com/document/d/1HxiVfnMkhIc5C5K9JCx7rTZGFasZo7NO/edit?usp=drive_link&amp;ouid=101110031362471139250&amp;rtpof=true&amp;sd=true</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm txt-muted mt-3 leading-relaxed">
+            <strong class="txt-lantern">Quy trình 12 bước File Explorer:</strong> Mở <code class="font-mono-code">Windows + E</code> → ổ D:/E: (hoặc Documents) → tạo <code class="font-mono-code">ThucHanh_TranVuPhong</code> → tạo &amp; đổi tên <code class="font-mono-code">GhiChu.txt</code> thành <code class="font-mono-code">GhiChuQuanTrong.txt</code> → tạo thư mục con <code class="font-mono-code">TaiLieu</code> → Copy/Paste &amp; Cut/Paste <code class="font-mono-code">DiChuyen.txt</code> → phân biệt <code class="font-mono-code">Delete</code> (Recycle Bin) vs <code class="font-mono-code">Shift+Delete</code> (xóa vĩnh viễn) → <code class="font-mono-code">Restore</code> khôi phục.
+          </p>
+
+          <!-- Mô phỏng cây thư mục tương tác 4 mốc -->
+          <div class="mt-4">
+            <div class="flex flex-wrap gap-1.5 mb-2.5 no-print">
+              <button onclick="setExplorerStep(1)" data-es="1" class="es-btn btn-amber px-2.5 py-1 rounded-lg text-[11px]">1. Khởi tạo</button>
+              <button onclick="setExplorerStep(2)" data-es="2" class="es-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">2. Đổi tên &amp; Copy</button>
+              <button onclick="setExplorerStep(3)" data-es="3" class="es-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">3. Di chuyển &amp; Xóa</button>
+              <button onclick="setExplorerStep(4)" data-es="4" class="es-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">4. Khôi phục</button>
+            </div>
+            <div id="explorer-sim" class="code-surface rounded-2xl p-4 font-mono-code text-xs leading-relaxed"></div>
+          </div>
+        </article>
+
+        <!-- TRẠM 2 -->
+        <article id="tram-2" data-station="2" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 2 · BÀI 2</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Thu thập &amp; Đánh giá Tài liệu Học thuật (MOFs)</h3>
+            </div>
+            <div>
+              <a href="https://drive.google.com/file/d/1pY6ONFM5QjqAb2o2GBCq4X2Cd6zC5cBJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://drive.google.com/file/d/1pY6ONFM5QjqAb2o2GBCq4X2Cd6zC5cBJ/view?usp=drive_link</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm txt-muted mt-3">
+            <strong class="txt-lantern">Chủ đề:</strong> Ứng dụng vật liệu khung kim loại-hữu cơ (MOFs) hấp phụ kim loại nặng (Pb²⁺, Hg²⁺, As³⁺/As⁵⁺, Cd²⁺) từ nước thải công nghiệp.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-2.5 text-[11px] txt-muted">
+            <span class="forest-card-alt px-2.5 py-1 rounded-lg"><strong>Nguồn:</strong> Google Scholar, ScienceDirect, ACS, US EPA</span>
+            <span class="forest-card-alt px-2.5 py-1 rounded-lg"><strong>5 Tiêu chí:</strong> Tác giả · Cơ quan XB (IF) · PPNC · Trích dẫn · Tính cập nhật</span>
+          </div>
+
+          <!-- Bộ lọc mức tin cậy -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4 mb-2.5">
+            <span class="text-xs font-semibold txt-main">Bảng đánh giá 10 tài liệu học thuật</span>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              <button onclick="filterMofs('all')" data-mf="all" class="mf-btn btn-amber px-2.5 py-1 rounded-lg text-[11px]">Tất cả</button>
+              <button onclick="filterMofs('top')" data-mf="top" class="mf-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">Tuyệt đối &amp; Rất cao</button>
+              <button onclick="filterMofs('high')" data-mf="high" class="mf-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">Cao</button>
+              <button onclick="filterMofs('mid')" data-mf="mid" class="mf-btn btn-moss px-2.5 py-1 rounded-lg text-[11px]">Khá &amp; Trung bình</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto forest-card-alt rounded-2xl p-3">
+            <table class="w-full text-xs min-w-[540px]">
+              <thead>
+                <tr class="border-b border-[#2e5940] text-left txt-muted">
+                  <th class="py-1.5 pr-2">STT</th>
+                  <th class="py-1.5 pr-2">Tác giả &amp; Năm</th>
+                  <th class="py-1.5 pr-2">Loại</th>
+                  <th class="py-1.5 pr-2">Nguồn / NXB</th>
+                  <th class="py-1.5">Độ tin cậy</th>
+                </tr>
+              </thead>
+              <tbody id="mofs-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mở/ẩn danh mục tham khảo chuẩn Harvard -->
+          <details class="mt-3 forest-card-alt rounded-xl p-3 text-xs">
+            <summary class="cursor-pointer font-semibold txt-amber select-none">▾ Mở / Ẩn danh mục tài liệu tham khảo (chuẩn Harvard)</summary>
+            <ol class="mt-2 space-y-1 text-[11px] txt-muted list-decimal pl-5 leading-relaxed">
+              <li>American Chemical Society (2022) <em>Emerging Nanomaterials for Water Treatment</em>. https://www.acs.org/</li>
+              <li>Jiao, L. et al. (2017) 'Metal-organic frameworks for environmental remediation', <em>Chemical Society Reviews</em>, 46(20), pp. 6116-6140.</li>
+              <li>Kaskel, S. (ed.) (2016) <em>The Chemistry of Metal-Organic Frameworks</em>. Weinheim: Wiley-VCH.</li>
+              <li>Li, J. et al. (2019) 'Porous metal-organic frameworks for water purification', <em>J. Mater. Chem. A</em>, 7(21), pp. 13188-13220.</li>
+              <li>MacGillivray, L. R. (2010) <em>Metal-Organic Frameworks: Design and Application</em>. John Wiley &amp; Sons.</li>
+              <li>Mon, M. et al. (2018) 'MOFs for removal of toxic industrial chemicals', <em>Nature Reviews Materials</em>, 3(6), pp. 1-17.</li>
+              <li>Rui, K. et al. (2020) 'Efficient removal of heavy metal ions by MOF nanocomposites', <em>ACS Appl. Mater. Interfaces</em>, 12(11), pp. 12902-12911.</li>
+              <li>ScienceDirect (2023) <em>Overview of Metal-Organic Frameworks</em>. Topic Page.</li>
+              <li>United States Environmental Protection Agency (2021) <em>Advanced Materials for Wastewater Treatment</em>. Washington, DC: US EPA.</li>
+              <li>Wang, J. et al. (2018) 'Recent advances in solid-phase extraction of heavy metals by MOFs', <em>Coord. Chem. Rev.</em>, 376, pp. 248-261.</li>
+            </ol>
+          </details>
+        </article>
+
+        <!-- TRẠM 3 -->
+        <article id="tram-3" data-station="3" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 3 · BÀI 3</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Kỹ thuật Prompt Engineering trong Học tập</h3>
+            </div>
+            <div>
+              <a href="https://docs.google.com/document/d/168gnXwM3jjQIYPHurnqe1UB69aPBtX6e/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://docs.google.com/document/d/168gnXwM3jjQIYPHurnqe1UB69aPBtX6e/edit?usp=drive_link&amp;ouid=101110031362471139250&amp;rtpof=true&amp;sd=true</span>
+            </div>
+          </div>
+
+          <!-- Bộ chuyển 3 tab tác vụ học tập -->
+          <div class="flex flex-wrap gap-1.5 mt-4 mb-3 no-print">
+            <button onclick="switchPromptTab(1)" data-pt="1" class="pt-btn btn-amber px-3 py-1.5 rounded-xl text-xs">Tác vụ 1: Tóm tắt bài báo Hóa học</button>
+            <button onclick="switchPromptTab(2)" data-pt="2" class="pt-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Tác vụ 2: Vô cùng bé tương đương</button>
+            <button onclick="switchPromptTab(3)" data-pt="3" class="pt-btn btn-moss px-3 py-1.5 rounded-xl text-xs">Tác vụ 3: Trắc nghiệm SN1 &amp; SN2</button>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Tab 1 -->
+            <div id="pt-1" class="prompt-task-panel grid md:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-2xl p-3 border border-red-400/40 bg-red-900/10">
+                <div class="font-bold text-red-300 mb-1">1. Cơ bản</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Tóm tắt bài báo khoa học này cho tôi: [nội dung]”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Trả về nguyên khối lan man, khó lọc thông số.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#e8b04b]/40 bg-[#e8b04b]/10">
+                <div class="font-bold txt-lantern mb-1">2. Cải tiến</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Chia tóm tắt thành 3 phần: Đặt vấn đề, Phương pháp, Kết quả.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Rõ cấu trúc hơn nhưng vẫn sót số liệu nồng độ.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#8bc377]/50 bg-[#1a3827]">
+                <div class="font-bold txt-leaf mb-1">3. Nâng cao (Role + Cấu trúc)</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Đóng vai Giáo sư Hóa học, tóm tắt cho SV năm nhất theo 4 mục (Mục tiêu, Phương pháp, Kết quả lõi kèm số liệu, Ứng dụng), gạch đầu dòng, tối đa 200 chữ.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Gãy gọn, đúng trọng tâm, giữ đủ số liệu thực nghiệm.</p>
+              </div>
+            </div>
+
+            <!-- Tab 2 -->
+            <div id="pt-2" class="prompt-task-panel hidden grid md:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-2xl p-3 border border-red-400/40 bg-red-900/10">
+                <div class="font-bold text-red-300 mb-1">1. Cơ bản</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Giải thích quy tắc thay thế vô cùng bé tương đương khi tính giới hạn.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Định nghĩa hàn lâm khô khan, thiếu ví dụ.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#e8b04b]/40 bg-[#e8b04b]/10">
+                <div class="font-bold txt-lantern mb-1">2. Cải tiến</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Giải thích trong Toán giải tích kèm công thức và 1 ví dụ minh họa.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Có bảng sin x ~ x nhưng lời giải còn vắn tắt.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#8bc377]/50 bg-[#1a3827]">
+                <div class="font-bold txt-leaf mb-1">3. Nâng cao (Role + Chain-of-thought)</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Đóng vai gia sư Toán đại học, giải thích từng bước: (1) bản chất đời thường, (2) 3 điều kiện bắt buộc, (3) giải 1 ví dụ và giải thích sao không dùng L'Hôpital.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Tư duy rành mạch từng bước, hiểu sâu bản chất.</p>
+              </div>
+            </div>
+
+            <!-- Tab 3 -->
+            <div id="pt-3" class="prompt-task-panel hidden grid md:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-2xl p-3 border border-red-400/40 bg-red-900/10">
+                <div class="font-bold text-red-300 mb-1">1. Cơ bản</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Tạo cho tôi 5 câu trắc nghiệm Hóa hữu cơ.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Quá chung chung, mức nhận biết đơn giản.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#e8b04b]/40 bg-[#e8b04b]/10">
+                <div class="font-bold txt-lantern mb-1">2. Cải tiến</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Tạo 5 câu trắc nghiệm về cơ chế SN1 và SN2, kèm đáp án cuối bài.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Đúng chủ đề nhưng thiếu giải thích lý do sai.</p>
+              </div>
+              <div class="rounded-2xl p-3 border border-[#8bc377]/50 bg-[#1a3827]">
+                <div class="font-bold txt-leaf mb-1">3. Nâng cao (Few-shot + Persona)</div>
+                <p class="code-surface rounded-xl p-2 font-mono-code">“Đóng vai người ra đề Olympic Hóa học. Tạo 5 câu SN1/SN2 (2 vận dụng, 3 suy luận khó) kèm giải thích tại sao đáp án đúng &amp; 3 đáp án nhiễu sai.”</p>
+                <p class="txt-muted mt-1.5 text-[11px]">Đề phân loại cao, củng cố nền tảng lý thuyết.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 thẻ công thức C.A.R.E -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4 text-xs">
+            <div class="forest-card-alt rounded-xl p-3"><strong class="txt-amber">C</strong> · <strong>Context &amp; Constraint</strong><div class="txt-muted mt-0.5 text-[11px]">Bối cảnh, đối tượng, giới hạn độ dài &amp; định dạng.</div></div>
+            <div class="forest-card-alt rounded-xl p-3"><strong class="txt-amber">A</strong> · <strong>Action</strong><div class="txt-muted mt-0.5 text-[11px]">Động từ mạnh: Phân tích, So sánh, Lập bảng.</div></div>
+            <div class="forest-card-alt rounded-xl p-3"><strong class="txt-amber">R</strong> · <strong>Role</strong><div class="txt-muted mt-0.5 text-[11px]">Gắn vai chuyên gia (Giáo sư, Gia sư, Người ra đề).</div></div>
+            <div class="forest-card-alt rounded-xl p-3"><strong class="txt-amber">E</strong> · <strong>Examples / Expectations</strong><div class="txt-muted mt-0.5 text-[11px]">Ví dụ mẫu (Few-shot) &amp; dẫn dắt từng bước (CoT).</div></div>
+          </div>
+        </article>
+
+        <!-- TRẠM 4 -->
+        <article id="tram-4" data-station="4" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 4 · BÀI 4</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Hợp tác Trực tuyến &amp; Quản lý Dự án Nhóm</h3>
+            </div>
+            <div>
+              <a href="https://docs.google.com/document/d/1vZHrl3DfbYiqd5rPRO2ylOm43dRZWJNB/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://docs.google.com/document/d/1vZHrl3DfbYiqd5rPRO2ylOm43dRZWJNB/edit?usp=drive_link&amp;ouid=101110031362471139250&amp;rtpof=true&amp;sd=true</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm txt-muted mt-3 leading-relaxed">
+            <strong class="txt-lantern">Dự án 07 ngày (4 SV — Cơ sở Văn hóa Việt Nam):</strong> <em>“Khảo sát Cơ sở Văn hóa &amp; Tiến hóa Cấu trúc Tự sự trong Dòng game Phiêu lưu”</em>.
+            <br/><strong class="txt-leaf">Vai trò:</strong> Điều phối tiến độ &amp; phụ trách chuyên đề 6 phân nhánh game phiêu lưu (Text Adventure, Point-and-Click, First-Person Puzzle, Interactive Narrative, Visual Novel, Action-Adventure).
+          </p>
+
+          <div class="overflow-x-auto forest-card-alt rounded-2xl p-3 mt-4">
+            <table class="w-full text-xs min-w-[540px]">
+              <thead>
+                <tr class="border-b border-[#2e5940] text-left txt-muted">
+                  <th class="py-1.5 pr-2">Công cụ</th>
+                  <th class="py-1.5 pr-2">Ứng dụng cốt lõi</th>
+                  <th class="py-1.5">Hiệu quả thực tế</th>
+                </tr>
+              </thead>
+              <tbody class="txt-muted">
+                <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-semibold txt-main">Zalo</td><td class="pr-2">Ghi chú Checklist, Ghim link, Group Call 15 phút</td><td>Phản hồi tức thì, chốt nhanh vướng mắc nhóm</td></tr>
+                <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-semibold txt-main">Google Drive</td><td class="pr-2">3 thư mục chuẩn (01/02/03) &amp; quy ước đặt tên tệp</td><td>Lưu tư liệu chất lượng cao, tránh mất file trên chat</td></tr>
+                <tr><td class="py-2 pr-2 font-semibold txt-main">Google Docs</td><td class="pr-2">Task Tracker Table, Suggesting, Comment, Version History</td><td>Cộng tác thời gian thực minh bạch, bảo toàn phiên bản</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-2.5 mt-3 text-xs txt-muted">
+            <div class="forest-card-alt rounded-xl p-2.5"><strong class="txt-amber">Thách thức 1:</strong> Lệch pha văn hóa–game → lập bảng ánh xạ (Mapping Table).</div>
+            <div class="forest-card-alt rounded-xl p-2.5"><strong class="txt-amber">Thách thức 2:</strong> Sửa đè &amp; file trôi → Version History + Drive + 100% Suggesting.</div>
+            <div class="forest-card-alt rounded-xl p-2.5"><strong class="txt-amber">Thách thức 3:</strong> Tranh luận Zalo lâu → Zalo Group Call 15p chốt trực tiếp.</div>
+          </div>
+        </article>
+
+        <!-- TRẠM 5 (INFOGRAPHIC "AI trong học tập_2.png" + FALLBACK + LIGHTBOX) -->
+        <article id="tram-5" data-station="5" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 5 · BÀI 5</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Dự án AI Tạo sinh — Infographic “AI tạo sinh trong học tập: Công cụ hay cạm bẫy?”</h3>
+            </div>
+            <div>
+              <a href="https://drive.google.com/file/d/1jne7Ci7nGx9IeWOVM18BgI7G6fdaTiQd/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://drive.google.com/file/d/1jne7Ci7nGx9IeWOVM18BgI7G6fdaTiQd/view?usp=drive_link</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm txt-muted mt-3">
+            <strong class="txt-lantern">Thông điệp trung tâm:</strong> <em>“AI là công cụ hỗ trợ tư duy, không thay thế tư duy”</em> — Đóng góp cá nhân &gt;50% (chốt thông điệp, biên tập nội dung, kiểm duyệt thẩm mỹ và căn chỉnh bố cục 1080×1350).
+          </p>
+
+          <div class="grid lg:grid-cols-12 gap-5 mt-4 items-center">
+            <!-- Khung Infographic bấm mở Lightbox -->
+            <div class="lg:col-span-6">
+              <div onclick="openLightbox()" title="Bấm để phóng to Infographic" class="info-trigger rounded-2xl overflow-hidden border-2 border-[#e8b84b]/75 bg-white shadow-xl">
+                <!-- Ảnh mới từ tệp AI trong học tập_2.png -->
+                <img id="infographic-img" src="AI trong học tập_2.png" alt="Infographic AI tạo sinh trong học tập: Công cụ hay cạm bẫy?" class="w-full h-auto block"
+                     onerror="this.classList.add('hidden'); document.getElementById('infographic-fallback').classList.remove('hidden');" />
+
+                <!-- Fallback HTML/SVG chuẩn nội dung gốc (tông #122647, trắng, #e8b84b) -->
+                <div id="infographic-fallback" class="hidden w-full text-[#122647] select-none" style="font-family: 'Be Vietnam Pro', sans-serif;">
+                  <div class="bg-[#122647] text-white px-4 pt-3 pb-4">
+                    <div class="flex justify-between items-start text-[8px] sm:text-[9px] font-semibold tracking-wide text-[#bfdbfe] mb-1">
+                      <span class="leading-tight">KIẾN THỨC<br/>KỸ NĂNG<br/>TƯƠNG LAI</span>
+                      <span class="text-right leading-tight">HỌC THÔNG MINH<br/>HƠN CÙNG AI</span>
+                    </div>
+                    <div class="text-center">
+                      <div class="text-lg sm:text-2xl font-extrabold leading-tight">
+                        <span class="text-[#e8b84b]">AI TẠO SINH</span> TRONG HỌC TẬP
+                      </div>
+                      <div class="inline-block mt-1.5 px-4 py-1 rounded-full bg-white text-[#122647] font-extrabold text-xs sm:text-sm shadow">
+                        Công cụ hay cạm bẫy?
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#f8fafc] px-3 py-3 grid grid-cols-12 gap-2 items-center">
+                    <div class="col-span-4 space-y-2">
+                      <div class="rounded-xl bg-[#e0f2fe] border border-[#bae6fd] p-2">
+                        <div class="text-[9px] font-extrabold text-[#122647] leading-tight mb-1">📊 Hỗ trợ học tập hiệu quả</div>
+                        <ul class="text-[7.5px] leading-snug text-[#1e3a8a] space-y-0.5">
+                          <li>• Giải thích kiến thức nhanh, dễ hiểu</li>
+                          <li>• Gợi ý ý tưởng, mở rộng cách tiếp cận</li>
+                          <li>• Tiết kiệm thời gian, tăng hiệu suất học tập</li>
+                        </ul>
+                      </div>
+                      <div class="rounded-xl bg-[#ffe4e6] border border-[#fecdd3] p-2">
+                        <div class="text-[9px] font-extrabold text-[#9f1239] leading-tight mb-1">📄 Nguy cơ đạo văn hoặc lệ thuộc</div>
+                        <ul class="text-[7.5px] leading-snug text-[#881337] space-y-0.5">
+                          <li>• Dễ sao chép nội dung mà không nhận ra</li>
+                          <li>• Làm giảm khả năng tư duy độc lập</li>
+                          <li>• Có thể vi phạm quy định học thuật</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div class="col-span-4 flex flex-col items-center justify-center">
+                      <svg viewBox="0 0 180 190" class="w-full h-auto">
+                        <circle cx="90" cy="24" r="16" fill="#e8b84b" opacity="0.28"/>
+                        <circle cx="90" cy="22" r="10" fill="#e8b84b"/>
+                        <rect x="85" y="32" width="10" height="5" rx="2" fill="#122647"/>
+                        <circle cx="38" cy="54" r="14" fill="#dbeafe"/>
+                        <rect x="28" y="45" width="20" height="15" rx="5" fill="#ffffff" stroke="#122647" stroke-width="2"/>
+                        <circle cx="142" cy="54" r="15" fill="#dbeafe"/>
+                        <path d="M142 41 L153 46 V56 Q153 65 142 70 Q131 65 131 56 V46 Z" fill="#122647"/>
+                        <rect x="137" y="53" width="10" height="7" rx="2" fill="#e8b84b"/>
+                        <path d="M54 152 C54 122 68 112 90 112 C112 112 126 122 126 152 Z" fill="#1e3a8a"/>
+                        <circle cx="90" cy="92" r="19" fill="#fed7aa"/>
+                        <path d="M71 88 C71 69 109 69 109 88 C103 79 79 79 71 88 Z" fill="#0f172a"/>
+                        <rect x="16" y="152" width="148" height="9" rx="3" fill="#cbd5e1"/>
+                        <polygon points="75,126 123,126 117,152 69,152" fill="#64748b"/>
+                      </svg>
+                      <span class="px-2 py-0.5 rounded-full bg-[#122647] text-[#e8b84b] text-[7.5px] font-bold tracking-wide text-center">HỌC THÔNG MINH HƠN CÙNG AI</span>
+                    </div>
+
+                    <div class="col-span-4 space-y-2">
+                      <div class="rounded-xl bg-[#fef9c3] border border-[#fde047] p-2">
+                        <div class="text-[9px] font-extrabold text-[#854d0e] leading-tight mb-1">⚠️ Thông tin sai cần kiểm chứng</div>
+                        <ul class="text-[7.5px] leading-snug text-[#713f12] space-y-0.5">
+                          <li>• AI có thể tạo ra thông tin không chính xác</li>
+                          <li>• Kiểm tra lại với nguồn tin cậy</li>
+                          <li>• Không nên coi AI là nguồn duy nhất</li>
+                        </ul>
+                      </div>
+                      <div class="rounded-xl bg-[#dcfce7] border border-[#86efac] p-2">
+                        <div class="text-[9px] font-extrabold text-[#166534] leading-tight mb-1">👥 Sử dụng có trách nhiệm</div>
+                        <ul class="text-[7.5px] leading-snug text-[#14532d] space-y-0.5">
+                          <li>• Xem AI là trợ lý hỗ trợ, không thay thế bản thân</li>
+                          <li>• Sử dụng đúng mục đích học tập</li>
+                          <li>• Tôn trọng bản quyền và quy định nhà trường</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-[#122647] px-3 pt-2.5 pb-3 text-white">
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#e8b84b] text-[#122647] text-[9px] font-extrabold">✔ CHECKLIST</span>
+                      <span class="text-[8.5px] font-semibold tracking-wide text-[#bfdbfe]">HỌC THÔNG MINH – SỬ DỤNG AI CÓ TRÁCH NHIỆM</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 bg-white text-[#122647] rounded-xl p-2 text-center text-[7.5px] font-bold leading-tight">
+                      <div><span class="mx-auto mb-1 w-6 h-6 rounded-full bg-[#122647] text-white flex items-center justify-center text-[10px]">🔎</span>Kiểm chứng thông tin</div>
+                      <div><span class="mx-auto mb-1 w-6 h-6 rounded-full bg-[#e8b84b] text-[#122647] flex items-center justify-center text-[10px]">💡</span>Tự suy nghĩ và hoàn thiện</div>
+                      <div><span class="mx-auto mb-1 w-6 h-6 rounded-full bg-[#122647] text-white flex items-center justify-center text-[10px]">📝</span>Trích dẫn khi cần</div>
+                      <div><span class="mx-auto mb-1 w-6 h-6 rounded-full bg-[#122647] text-white flex items-center justify-center text-[10px]">🔒</span>Bảo vệ dữ liệu cá nhân</div>
+                    </div>
+                    <div class="text-center text-[8px] text-[#93c5fd] mt-2 tracking-wider">— CÔNG NGHỆ PHỤC VỤ HỌC TẬP TỐT HƠN —</div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center text-[11px] txt-muted mt-1.5 no-print">🔍 Nhấp vào Infographic để phóng to xem chi tiết</div>
+            </div>
+
+            <!-- Quy trình 3 nhóm công cụ -->
+            <div class="lg:col-span-6 space-y-3 text-xs">
+              <div class="forest-card-alt rounded-2xl p-3.5">
+                <strong class="txt-lantern block mb-1">1. ChatGPT / Google Gemini</strong>
+                <p class="txt-muted">Lên ý tưởng, cấu trúc 4 khối và rút gọn nội dung; cá nhân biên tập lại toàn bộ ví dụ thực tế.</p>
+              </div>
+              <div class="forest-card-alt rounded-2xl p-3.5">
+                <strong class="txt-lantern block mb-1">2. DALL-E</strong>
+                <p class="txt-muted">Tạo minh họa vector phẳng trung tâm; tinh chỉnh vòng 2 để giảm chi tiết thừa và làm rõ kính lúp kiểm chứng.</p>
+              </div>
+              <div class="forest-card-alt rounded-2xl p-3.5">
+                <strong class="txt-lantern block mb-1">3. Canva AI / Adobe Firefly</strong>
+                <p class="txt-muted">Dựng khung bố cục dọc 1080×1350; tự căn chỉnh thứ bậc thị giác, font chữ và độ tương phản cuối cùng.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TRẠM 6 -->
+        <article id="tram-6" data-station="6" class="project-card forest-card rounded-3xl p-5 sm:p-7 print-avoid-break">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#2e5940]">
+            <div>
+              <div class="font-mono-code text-xs txt-amber mb-0.5">TRẠM 6 · BÀI 6</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold txt-main">Sử dụng AI Có Trách nhiệm &amp; Đạo đức Học thuật</h3>
+            </div>
+            <div>
+              <a href="https://docs.google.com/document/d/15msV6qbQF-pzSH9HF02H5BYOhG8y1p6i/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">📂 Xem bài gốc trên Google Drive ↗</a>
+              <span class="print-url">https://docs.google.com/document/d/15msV6qbQF-pzSH9HF02H5BYOhG8y1p6i/edit?usp=drive_link&amp;ouid=101110031362471139250&amp;rtpof=true&amp;sd=true</span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm txt-muted mt-3">
+            <strong class="txt-lantern">5 Trụ cột chính sách AI (ĐHQGHN/HUS, UEH, RMIT VN):</strong> Định vị vai trò · Phân quyền học phần · Minh bạch &amp; trích dẫn · Liêm chính &amp; kiểm chứng · Bảo mật &amp; bản quyền.
+          </p>
+
+          <!-- Phân vùng 3 mức đạo đức -->
+          <div class="grid md:grid-cols-3 gap-2.5 mt-4 text-xs">
+            <div class="rounded-2xl p-3 border border-[#8bc377]/50 bg-[#1a3827]/70"><strong class="txt-leaf block mb-1">✅ Hỗ trợ hợp lý</strong><span class="txt-muted">Giải thích khái niệm, gợi ý phản biện, kiểm tra ngữ pháp, đề xuất từ khóa tra cứu.</span></div>
+            <div class="rounded-2xl p-3 border border-[#e8b04b]/50 bg-[#e8b04b]/10"><strong class="txt-lantern block mb-1">⚠️ Vùng xám (Cần khai báo)</strong><span class="txt-muted">Tóm tắt bài báo dài, dịch thuật chuyên ngành, gợi ý viết lại câu mượt hơn.</span></div>
+            <div class="rounded-2xl p-3 border border-red-400/50 bg-red-900/15"><strong class="text-red-300 block mb-1">❌ Gian lận học thuật</strong><span class="txt-muted">Nhờ AI viết trọn bài nộp dưới tên mình, giải đề thi đóng, bịa đặt số liệu.</span></div>
+          </div>
+
+          <!-- 6 nguyên tắc cá nhân cô đọng -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mt-4 text-xs text-center">
+            <div class="wood-badge rounded-xl p-2.5"><strong>1. Minh bạch</strong><div class="text-[10px] opacity-90 mt-0.5">&amp; Trích dẫn</div></div>
+            <div class="wood-badge rounded-xl p-2.5"><strong>2. Kiểm chứng</strong><div class="text-[10px] opacity-90 mt-0.5">100% nguồn</div></div>
+            <div class="wood-badge rounded-xl p-2.5"><strong>3. Chủ động</strong><div class="text-[10px] opacity-90 mt-0.5">tư duy riêng</div></div>
+            <div class="wood-badge rounded-xl p-2.5"><strong>4. Bảo mật</strong><div class="text-[10px] opacity-90 mt-0.5">dữ liệu</div></div>
+            <div class="wood-badge rounded-xl p-2.5"><strong>5. Tuân thủ</strong><div class="text-[10px] opacity-90 mt-0.5">quy định</div></div>
+            <div class="wood-badge rounded-xl p-2.5"><strong>6. Phát triển</strong><div class="text-[10px] opacity-90 mt-0.5">tư duy sâu</div></div>
+          </div>
+
+          <!-- Hộp Tuyên bố minh bạch & APA 7th -->
+          <div class="mt-4 code-surface rounded-2xl p-3.5 text-[11px] leading-relaxed">
+            <div class="text-[#f5d57f] font-semibold mb-1">Tuyên bố minh bạch &amp; Trích dẫn APA 7th (Tiểu luận Tiêu dùng bền vững qua TMĐT — Gemini 3 vòng):</div>
+            “Tác giả (Trần Vũ Phong – MSV: 26001101) có sử dụng Gemini (phiên bản tháng 12/2026) để gợi ý khung đề cương, từ khóa tra cứu tài liệu và nhận xét diễn đạt phần Mở đầu. Toàn bộ nguồn gốc đã được tự kiểm chứng và biên soạn độc lập.”<br/>
+            <span class="font-mono-code text-[#8bc377]">Google. (2026). Gemini (Phiên bản tháng 12/2026) [Mô hình ngôn ngữ lớn]. https://gemini.google.com/</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Điều hướng cuối Trang 2 -->
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 no-print">
+        <button onclick="navigatePage('gioi-thieu')" class="btn-moss px-4 py-2.5 rounded-2xl text-xs sm:text-sm">← Quay lại Giới thiệu</button>
+        <button onclick="navigatePage('tong-ket')" class="btn-amber px-5 py-2.5 rounded-2xl text-xs sm:text-sm">Đi tới Tổng kết (Đỉnh Núi) →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TRANG 3: TỔNG KẾT (#tong-ket)
+         =================================================================== -->
+    <section id="page-tong-ket" class="page-view pt-6 print-break-before">
+
+      <!-- Hero Đỉnh Núi -->
+      <div class="hero-box relative rounded-3xl overflow-hidden border border-[#2e5940] p-6 sm:p-9 mb-6 print-avoid-break" style="background: radial-gradient(circle at 80% 20%, #244a34 0%, #132a1e 60%, #0d1e15 100%);">
+        <div class="inline-block wood-badge px-3 py-1 rounded-lg text-xs font-semibold mb-2">⛰️ Trang 3 · Đỉnh Núi Tổng Kết</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#f4ede1] mb-2">Chinh Phục 6 Trạm Khu Rừng Số</h2>
+        <p class="text-xs sm:text-sm text-[#dbe6dc] max-w-3xl leading-relaxed">
+          Tổng hợp toàn bộ minh chứng thực hành, 4 năng lực số cốt lõi đã tích lũy, cam kết liêm chính học thuật và định hướng ứng dụng công nghệ số – AI trong nghiên cứu Hóa học.
+        </p>
+      </div>
+
+      <!-- Bảng tổng hợp nhanh 6 sản phẩm & link Google Drive -->
+      <div class="forest-card rounded-3xl p-5 sm:p-6 mb-6 print-avoid-break">
+        <h3 class="font-display text-xl font-bold txt-main mb-3">📮 Bảng tổng hợp 6 sản phẩm &amp; Link Google Drive</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs min-w-[520px]">
+            <thead>
+              <tr class="border-b border-[#2e5940] text-left txt-muted">
+                <th class="py-2 pr-2">Trạm</th>
+                <th class="py-2 pr-2">Tên dự án</th>
+                <th class="py-2">Minh chứng gốc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-mono-code">01</td><td class="pr-2 font-semibold txt-main">Quản lý Tệp tin &amp; Thư mục trên Windows</td><td><a href="https://docs.google.com/document/d/1HxiVfnMkhIc5C5K9JCx7rTZGFasZo7NO/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+              <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-mono-code">02</td><td class="pr-2 font-semibold txt-main">Thu thập &amp; Đánh giá Tài liệu Học thuật (MOFs)</td><td><a href="https://drive.google.com/file/d/1pY6ONFM5QjqAb2o2GBCq4X2Cd6zC5cBJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+              <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-mono-code">03</td><td class="pr-2 font-semibold txt-main">Kỹ thuật Prompt Engineering trong Học tập</td><td><a href="https://docs.google.com/document/d/168gnXwM3jjQIYPHurnqe1UB69aPBtX6e/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+              <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-mono-code">04</td><td class="pr-2 font-semibold txt-main">Hợp tác Trực tuyến &amp; Quản lý Dự án Nhóm</td><td><a href="https://docs.google.com/document/d/1vZHrl3DfbYiqd5rPRO2ylOm43dRZWJNB/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+              <tr class="border-b border-[#2e5940]/40"><td class="py-2 pr-2 font-mono-code">05</td><td class="pr-2 font-semibold txt-main">Infographic AI tạo sinh: Công cụ hay cạm bẫy?</td><td><a href="https://drive.google.com/file/d/1jne7Ci7nGx9IeWOVM18BgI7G6fdaTiQd/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+              <tr><td class="py-2 pr-2 font-mono-code">06</td><td class="pr-2 font-semibold txt-main">Sử dụng AI Có Trách nhiệm &amp; Đạo đức Học thuật</td><td><a href="https://docs.google.com/document/d/15msV6qbQF-pzSH9HF02H5BYOhG8y1p6i/edit?usp=drive_link&ouid=101110031362471139250&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="txt-lantern underline font-semibold">Mở Google Drive ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 năng lực cốt lõi đúc kết -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 print-avoid-break text-xs">
+        <div class="forest-card rounded-2xl p-4">
+          <div class="font-semibold txt-lantern mb-1">1. Tổ chức &amp; Quản trị dữ liệu số</div>
+          <p class="txt-muted leading-relaxed">Làm chủ cây thư mục chuẩn hóa, sao lưu an toàn và quản lý tệp tin khoa học trên Windows và Google Drive.</p>
+        </div>
+        <div class="forest-card rounded-2xl p-4">
+          <div class="font-semibold txt-leaf mb-1">2. Thẩm định học thuật Hóa học</div>
+          <p class="txt-muted leading-relaxed">Biết tìm kiếm, chọn lọc và chấm độ tin cậy nguồn tài liệu quốc tế về vật liệu MOFs theo 5 tiêu chí.</p>
+        </div>
+        <div class="forest-card rounded-2xl p-4">
+          <div class="font-semibold txt-amber mb-1">3. Prompt C.A.R.E &amp; Sáng tạo GenAI</div>
+          <p class="txt-muted leading-relaxed">Thiết kế câu lệnh chặt chẽ và phối hợp công cụ AI tạo sinh hiệu quả trong khi vẫn làm chủ &gt;50% nội dung.</p>
+        </div>
+        <div class="forest-card rounded-2xl p-4">
+          <div class="font-semibold txt-lantern mb-1">4. Hợp tác &amp; Liêm chính học thuật</div>
+          <p class="txt-muted leading-relaxed">Điều phối dự án nhóm minh bạch bằng Zalo/Drive/Docs và tuân thủ 6 nguyên tắc đạo đức khi dùng AI.</p>
+        </div>
+      </div>
+
+      <!-- Cam kết Liêm chính Học thuật + Định hướng tiếp theo -->
+      <div class="grid lg:grid-cols-12 gap-5 print-avoid-break">
+        <div class="lg:col-span-7 forest-card rounded-3xl p-5 sm:p-6">
+          <h3 class="font-display text-lg sm:text-xl font-bold txt-main mb-2">🛡️ Cam kết Liêm chính Học thuật</h3>
+          <p class="text-xs sm:text-sm txt-muted leading-relaxed">
+            Tôi cam kết sử dụng trí tuệ nhân tạo như một trợ lý mở rộng tư duy, luôn kiểm chứng 100% số liệu và nguồn trích dẫn từ tài liệu gốc, khai báo minh bạch mọi sự hỗ trợ của AI và tuyệt đối tuân thủ quy định liêm chính học thuật của HUS – ĐHQGHN.
+          </p>
+          <!-- Chữ ký viết tay SVG nghệ thuật -->
+          <div class="mt-4 pt-3 border-t border-[#2e5940] flex flex-col items-end">
+            <svg viewBox="0 0 240 54" class="w-48 h-12">
+              <path d="M18 38 Q40 8 62 34 T106 26 Q122 14 134 36 Q150 14 174 28 Q192 18 214 24" fill="none" stroke="currentColor" class="txt-lantern" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <div class="font-display font-bold text-sm txt-main">Trần Vũ Phong</div>
+            <div class="font-mono-code text-[11px] txt-muted">MSV: 26001101 · K71 Tài năng Hóa học · HUS – ĐHQGHN · 2026</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 forest-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold txt-main mb-2">🔬 Định hướng tiếp theo</h3>
+            <p class="text-xs sm:text-sm txt-muted leading-relaxed">
+              Tiếp tục ứng dụng quy trình tìm kiếm học thuật, quản trị dữ liệu thí nghiệm và các công cụ AI hỗ trợ phân tích phổ/tài liệu quốc tế vào nghiên cứu chuyên sâu về vật liệu khung kim loại-hữu cơ (MOFs) và hóa học xanh trong các học kỳ tới.
+            </p>
+          </div>
+          <div class="mt-4 forest-card-alt rounded-xl p-3 text-xs txt-muted">
+            📧 Liên hệ: <a href="mailto:26001101@hus.edu.vn" class="font-mono-code txt-lantern underline">26001101@hus.edu.vn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Điều hướng cuối Trang 3 -->
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 no-print">
+        <button onclick="navigatePage('du-an')" class="btn-moss px-4 py-2.5 rounded-2xl text-xs sm:text-sm">← Xem lại Các dự án</button>
+        <button onclick="navigatePage('gioi-thieu')" class="btn-amber px-5 py-2.5 rounded-2xl text-xs sm:text-sm">Về Trang Giới thiệu</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LIGHTBOX PHÓNG TO INFOGRAPHIC -->
+  <div id="lightbox-modal" onclick="if(event.target===this) closeLightbox()">
+    <button onclick="closeLightbox()" aria-label="Đóng lightbox" class="fixed top-4 right-4 z-[110] w-10 h-10 rounded-full bg-[#1a3827] border border-[#e8b04b] text-[#f5d57f] text-xl flex items-center justify-center hover:bg-[#e8b04b] hover:text-[#0d1e15] transition">×</button>
+    <div id="lightbox-content" class="max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border-2 border-[#e8b84b]/75 bg-white"></div>
+  </div>
+
+  <footer class="relative z-10 border-t border-[#2e5940] py-5 px-4 text-center text-xs txt-muted no-print">
+    🌿 <strong>Khu Rừng Số</strong> — Trần Vũ Phong (26001101) · K71 Cử nhân Khoa học Tài năng Hóa học · HUS – ĐHQGHN · <a href="mailto:26001101@hus.edu.vn" class="underline txt-amber font-mono-code">26001101@hus.edu.vn</a>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT SPA 3 TRANG + TƯƠNG TÁC READ-ONLY
+       ===================================================================== -->
+  <script>
+    /* 1. Điều hướng SPA 3 trang & đồng bộ URL hash */
+    const VALID_PAGES = ['gioi-thieu', 'du-an', 'tong-ket'];
+
+    function navigatePage(pageId, scrollTargetId) {
+      const target = VALID_PAGES.includes(pageId) ? pageId : 'gioi-thieu';
+      VALID_PAGES.forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('active', p === target);
+        document.getElementById(`tab-${p}`).classList.toggle('active', p === target);
+      });
+      if (window.location.hash !== `#${target}`) {
+        history.replaceState(null, '', `#${target}`);
+      }
+      if (scrollTargetId) {
+        setTimeout(() => scrollToId(scrollTargetId), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goToStation(num) {
+      filterStations(String(num));
+      navigatePage('du-an', `tram-${num}`);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (VALID_PAGES.includes(h)) navigatePage(h);
+    });
+
+    /* 2. Chuyển chế độ Tối (Rừng Đêm) / Sáng (Giấy Nhật Ký) */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('btn-theme').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    /* 3. Cuộn mượt & Tooltip bản đồ */
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function showMapTip(e, title, desc) {
+      const t = document.getElementById('map-tooltip');
+      t.innerHTML = `<div class="font-bold text-[#f5d57f] mb-0.5">${title}</div><div>${desc}</div>`;
+      t.style.left = Math.min(e.clientX + 14, window.innerWidth - 255) + 'px';
+      t.style.top = (e.clientY + 14) + 'px';
+      t.style.opacity = '1';
+    }
+    function hideMapTip() { document.getElementById('map-tooltip').style.opacity = '0'; }
+
+    /* 4. Thanh lọc nhanh 6 trạm ở Trang 2 */
+    function filterStations(st) {
+      document.querySelectorAll('.st-btn').forEach(b => {
+        b.className = `st-btn ${b.dataset.st === st ? 'btn-amber' : 'btn-moss'} px-3 py-1.5 rounded-xl text-xs`;
+      });
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.style.display = (st === 'all' || card.dataset.station === st) ? 'block' : 'none';
+      });
+    }
+
+    /* 5. Mô phỏng cây thư mục 4 mốc (Trạm 1) */
+    const explorerSteps = {
+      1: `<div class="text-[#f5d57f] font-semibold mb-1">Mốc 1 — Khởi tạo thư mục &amp; tệp tin (Bước 1–5)</div>
+<div>📁 D:/ hoặc Documents/</div>
+<div class="pl-4">└─ 📁 ThucHanh_TranVuPhong/</div>
+<div class="pl-10 text-[#8bc377]">└─ 📄 GhiChu.txt (0 KB)</div>`,
+      2: `<div class="text-[#f5d57f] font-semibold mb-1">Mốc 2 — Đổi tên, tạo thư mục con &amp; Copy/Paste (Bước 6–8)</div>
+<div>📁 ThucHanh_TranVuPhong/</div>
+<div class="pl-4 text-[#8bc377]">├─ 📄 GhiChuQuanTrong.txt  ← đổi tên bằng F2</div>
+<div class="pl-4">└─ 📁 TaiLieu/</div>
+<div class="pl-10 text-[#8bc377]">└─ 📄 GhiChuQuanTrong.txt  ← bản sao (Ctrl+C / Ctrl+V)</div>`,
+      3: `<div class="text-[#f5d57f] font-semibold mb-1">Mốc 3 — Di chuyển (Cut/Paste) &amp; Xóa tệp (Bước 9–11)</div>
+<div>📁 ThucHanh_TranVuPhong/TaiLieu/</div>
+<div class="pl-4 text-red-300">├─ 🗑️ GhiChuQuanTrong.txt → Delete (vào Recycle Bin)</div>
+<div class="pl-4 text-red-400">└─ ❌ DiChuyen.txt → Shift+Delete (xóa vĩnh viễn)</div>`,
+      4: `<div class="text-[#f5d57f] font-semibold mb-1">Mốc 4 — Khôi phục từ Thùng rác (Bước 12)</div>
+<div>📁 ThucHanh_TranVuPhong/TaiLieu/</div>
+<div class="pl-4 text-[#8bc377]">└─ 📄 GhiChuQuanTrong.txt  ← đã Restore về đúng vị trí cũ ✓</div>`
+    };
+    function setExplorerStep(n) {
+      document.getElementById('explorer-sim').innerHTML = explorerSteps[n];
+      document.querySelectorAll('.es-btn').forEach(b => {
+        b.className = `es-btn ${Number(b.dataset.es) === n ? 'btn-amber' : 'btn-moss'} px-2.5 py-1 rounded-lg text-[11px]`;
+      });
+    }
+
+    /* 6. Bảng 10 tài liệu MOFs & bộ lọc (Trạm 2) */
+    const mofsData = [
+      { id: 1, author: 'Jiao et al. (2017)', type: 'Bài báo KH', src: 'Chemical Society Reviews', rank: 'Rất cao', group: 'top' },
+      { id: 2, author: 'Wang et al. (2018)', type: 'Bài báo KH', src: 'Coordination Chemistry Reviews', rank: 'Rất cao', group: 'top' },
+      { id: 3, author: 'Mon et al. (2018)', type: 'Bài báo KH', src: 'Nature Reviews Materials', rank: 'Tuyệt đối', group: 'top' },
+      { id: 4, author: 'Li et al. (2019)', type: 'Bài báo KH', src: 'J. Mater. Chem. A', rank: 'Cao', group: 'high' },
+      { id: 5, author: 'Rui et al. (2020)', type: 'Bài báo KH', src: 'ACS Appl. Mater. Interfaces', rank: 'Cao', group: 'high' },
+      { id: 6, author: 'MacGillivray (2010)', type: 'Sách', src: 'John Wiley & Sons', rank: 'Trung bình', group: 'mid' },
+      { id: 7, author: 'Kaskel (2016)', type: 'Sách', src: 'Wiley-VCH', rank: 'Cao', group: 'high' },
+      { id: 8, author: 'ACS (2022)', type: 'Báo cáo KH', src: 'American Chemical Society', rank: 'Khá', group: 'mid' },
+      { id: 9, author: 'US EPA (2021)', type: 'Báo cáo', src: 'US EPA', rank: 'Cao', group: 'high' },
+      { id: 10, author: 'ScienceDirect (2023)', type: 'Nguồn mở', src: 'Topic Page', rank: 'Trung bình', group: 'mid' }
+    ];
+    function filterMofs(group) {
+      document.querySelectorAll('.mf-btn').forEach(b => {
+        b.className = `mf-btn ${b.dataset.mf === group ? 'btn-amber' : 'btn-moss'} px-2.5 py-1 rounded-lg text-[11px]`;
+      });
+      const rows = group === 'all' ? mofsData : mofsData.filter(r => r.group === group);
+      document.getElementById('mofs-tbody').innerHTML = rows.map(r => `
+        <tr class="border-b border-[#2e5940]/40">
+          <td class="py-1.5 pr-2 font-mono-code txt-muted">${r.id}</td>
+          <td class="py-1.5 pr-2 font-semibold txt-main whitespace-nowrap">${r.author}</td>
+          <td class="py-1.5 pr-2 txt-muted whitespace-nowrap">${r.type}</td>
+          <td class="py-1.5 pr-2 txt-muted">${r.src}</td>
+          <td class="py-1.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-[#132a1e] border border-[#2e5940] text-[#f5d57f] text-[10px]">${r.rank}</span></td>
+        </tr>`).join('');
+    }
+
+    /* 7. Chuyển 3 tab tác vụ Prompt (Trạm 3) */
+    function switchPromptTab(n) {
+      document.querySelectorAll('.prompt-task-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`pt-${n}`).classList.remove('hidden');
+      document.querySelectorAll('.pt-btn').forEach(b => {
+        b.className = `pt-btn ${Number(b.dataset.pt) === n ? 'btn-amber' : 'btn-moss'} px-3 py-1.5 rounded-xl text-xs`;
+      });
+    }
+
+    /* 8. Lightbox phóng to Infographic (Trạm 5) */
+    function openLightbox() {
+      const box = document.getElementById('lightbox-content');
+      const img = document.getElementById('infographic-img');
+      if (!img.classList.contains('hidden')) {
+        box.innerHTML = `<img src="${img.src}" alt="${img.alt}" class="w-full h-auto block" />`;
+      } else {
+        const fb = document.getElementById('infographic-fallback').cloneNode(true);
+        fb.removeAttribute('id');
+        fb.classList.remove('hidden');
+        box.innerHTML = '';
+        box.appendChild(fb);
+      }
+      document.getElementById('lightbox-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* 9. Canvas hạt đom đóm phát sáng bay nhẹ */
+    function initFireflies() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('firefly-canvas');
+      const ctx = c.getContext('2d');
+      let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+      window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+      const pts = Array.from({ length: 26 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.9 + 0.7,
+        vx: (Math.random() - 0.5) * 0.22, vy: -Math.random() * 0.18 - 0.04,
+        phase: Math.random() * Math.PI * 2
+      }));
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const limit = isDark ? pts.length : 8;
+        for (let i = 0; i < limit; i++) {
+          const p = pts[i];
+          p.x += p.vx; p.y += p.vy; p.phase += 0.02;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          const a = (Math.sin(p.phase) * 0.4 + 0.6) * (isDark ? 0.65 : 0.22);
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? `rgba(245,213,127,${a})` : `rgba(168,110,24,${a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    window.onload = function () {
+      setExplorerStep(1);
+      filterMofs('all');
+      const initHash = window.location.hash.replace('#', '');
+      navigatePage(VALID_PAGES.includes(initHash) ? initHash : 'gioi-thieu');
+      initFireflies();
+    };
+  </script>
+</body>
+</html>
