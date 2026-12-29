@@ -410,7 +410,8 @@
             Hành trình tổng hợp 6 trạm thực hành công nghệ số và trí tuệ nhân tạo của sinh viên Hóa học Tài năng — từ quản trị tệp tin, thẩm định tài liệu khoa học MOFs đến sáng tạo và ứng dụng AI có trách nhiệm.
           </p>
           <div class="flex flex-wrap gap-2.5 no-print">
-            <button onclick="scrollToId('ban-do-rung')" class="btn-amber px-4 py-2.5 rounded-xl text-xs sm:text-sm">🗺️ Xem Bản đồ Hành trình</button>
+            <button onclick="scrollToId('video-tong-quan')" class="btn-amber px-4 py-2.5 rounded-xl text-xs sm:text-sm">🎬 Xem Video Tổng quan</button>
+            <button onclick="scrollToId('ban-do-rung')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#1a3827] text-[#f4ede1] border border-[#2e5940] hover:border-[#e8b04b] transition">🗺️ Xem Bản đồ Hành trình</button>
             <button onclick="navigatePage('du-an')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#1a3827] text-[#f4ede1] border border-[#2e5940] hover:border-[#e8b04b] transition">🌲 Mở Trang Các dự án →</button>
           </div>
         </div>
@@ -451,6 +452,82 @@
             <div class="sm:col-span-2 forest-card-alt rounded-xl p-3">
               <div class="txt-muted mb-0.5">🎯 Mục tiêu học tập</div>
               <div class="txt-main leading-relaxed">Làm chủ kỹ năng quản trị số, khai thác tài liệu khoa học và ứng dụng AI có trách nhiệm trong học tập – nghiên cứu Hóa học.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO TRÌNH BÀY TỔNG QUAN KIẾN THỨC & ỨNG DỤNG THỰC TIỄN -->
+      <div id="video-tong-quan" class="forest-card rounded-3xl p-5 sm:p-6 mt-6 print-avoid-break">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <div class="inline-block wood-badge px-2.5 py-0.5 rounded-lg text-[11px] font-semibold mb-1.5">🎬 Video Tổng Quan Học Phần</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold txt-main">Trình bày Tổng quan Kiến thức &amp; Ứng dụng Thực tiễn</h2>
+            <p class="text-xs txt-muted mt-1 leading-relaxed max-w-2xl">
+              Video tổng hợp những kiến thức trọng tâm của học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo, cùng cách áp dụng thực tế vào học tập và nghiên cứu chuyên ngành Hóa học.
+            </p>
+          </div>
+          <div>
+            <a href="https://youtu.be/eGRDM-J01ZA" target="_blank" rel="noopener noreferrer" class="btn-drive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs whitespace-nowrap no-print">▶ Mở trực tiếp trên YouTube ↗</a>
+            <span class="print-url">Video tổng quan học phần: https://youtu.be/eGRDM-J01ZA</span>
+          </div>
+        </div>
+
+        <div class="no-print max-w-4xl mx-auto">
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#e8b04b]/60 bg-[#08140d] shadow-2xl">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/eGRDM-J01ZA?rel=0"
+              title="Video trình bày tổng quan kiến thức và ứng dụng thực tiễn của học phần"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="text-[11px] txt-muted text-center mt-2">
+            💡 Nếu mở trực tiếp file HTML trên máy mà YouTube không phát nhúng cục bộ, hãy bấm nút <strong>Mở trực tiếp trên YouTube ↗</strong> ở góc trên bên phải.
+          </p>
+        </div>
+      </div>
+
+      <!-- INFOGRAPHIC GIỚI THIỆU PORTFOLIO -->
+      <div id="infographic-gioi-thieu" class="forest-card rounded-3xl p-5 sm:p-6 mt-6 print-avoid-break">
+        <div class="mb-4">
+          <div class="inline-block wood-badge px-2.5 py-0.5 rounded-lg text-[11px] font-semibold mb-1.5">🖼️ Infographic Điểm Nhấn</div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold txt-main">AI Tạo Sinh Trong Học Tập — Công Cụ Hay Cạm Bẫy?</h2>
+          <p class="text-xs txt-muted mt-1 leading-relaxed">
+            Ấn phẩm trực quan tiêu biểu trong Digital Portfolio, tóm lược góc nhìn cân bằng về lợi ích, rủi ro và bộ nguyên tắc sử dụng AI có trách nhiệm.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6">
+            <div onclick="openLightbox('intro-infographic-img', 'intro-infographic-fallback')" title="Bấm để phóng to Infographic" class="info-trigger rounded-2xl overflow-hidden border-2 border-[#e8b84b]/75 bg-white shadow-xl">
+              <img id="intro-infographic-img" src="AI trong học tập_2.png" alt="Infographic AI tạo sinh trong học tập: Công cụ hay cạm bẫy?" class="w-full h-auto block"
+                   onerror="handleImgFallback(this, 'intro-infographic-fallback')" />
+              <div id="intro-infographic-fallback" class="hidden p-6 text-center bg-[#132a1e] text-[#f4ede1] text-xs">
+                ⚠️ Không tìm thấy tệp ảnh <code class="font-mono-code text-[#f5d57f]">AI trong học tập_2.png</code> hoặc <code class="font-mono-code text-[#f5d57f]">AI trong học tập.png</code> trong cùng thư mục với file HTML.
+              </div>
+            </div>
+            <div class="text-center text-[11px] txt-muted mt-1.5 no-print">🔍 Nhấp vào ảnh Infographic để phóng to toàn màn hình</div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3 text-xs">
+            <div class="forest-card-alt rounded-2xl p-4">
+              <strong class="txt-lantern block mb-1">🎯 Vai trò trong hành trình Khu Rừng Số</strong>
+              <p class="txt-muted leading-relaxed">
+                Là sản phẩm sáng tạo trực quan kết nối giữa kỹ năng thiết kế câu lệnh (Prompt Engineering), thẩm định thông tin khoa học và đạo đức học thuật khi đồng hành cùng AI tạo sinh.
+              </p>
+            </div>
+            <div class="forest-card-alt rounded-2xl p-4">
+              <strong class="txt-leaf block mb-1">✅ Thông điệp cốt lõi</strong>
+              <p class="txt-muted leading-relaxed">
+                <em>“AI là công cụ hỗ trợ tư duy, không thay thế tư duy.”</em> Luôn kiểm chứng nguồn tin cậy, chủ động biên tập nội dung và trích dẫn minh bạch.
+              </p>
+            </div>
+            <div class="no-print pt-1">
+              <button onclick="goToStation(5)" class="btn-moss px-4 py-2 rounded-xl text-xs font-semibold">🎨 Xem chi tiết quy trình thực hiện tại Trạm 5 →</button>
             </div>
           </div>
         </div>
@@ -813,10 +890,10 @@
           <div class="grid lg:grid-cols-12 gap-5 mt-4 items-center">
             <!-- Khung Infographic bấm mở Lightbox -->
             <div class="lg:col-span-6">
-              <div onclick="openLightbox()" title="Bấm để phóng to Infographic" class="info-trigger rounded-2xl overflow-hidden border-2 border-[#e8b84b]/75 bg-white shadow-xl">
-                <!-- Ảnh mới từ tệp AI trong học tập_2.png -->
+              <div onclick="openLightbox('infographic-img', 'infographic-fallback')" title="Bấm để phóng to Infographic" class="info-trigger rounded-2xl overflow-hidden border-2 border-[#e8b84b]/75 bg-white shadow-xl">
+                <!-- Ảnh bài 5 dùng ảnh bạn gửi (tự thử AI trong học tập_2.png rồi AI trong học tập.png) -->
                 <img id="infographic-img" src="AI trong học tập_2.png" alt="Infographic AI tạo sinh trong học tập: Công cụ hay cạm bẫy?" class="w-full h-auto block"
-                     onerror="this.classList.add('hidden'); document.getElementById('infographic-fallback').classList.remove('hidden');" />
+                     onerror="handleImgFallback(this, 'infographic-fallback')" />
 
                 <!-- Fallback HTML/SVG chuẩn nội dung gốc (tông #122647, trắng, #e8b84b) -->
                 <div id="infographic-fallback" class="hidden w-full text-[#122647] select-none" style="font-family: 'Be Vietnam Pro', sans-serif;">
@@ -1215,18 +1292,34 @@
       });
     }
 
-    /* 8. Lightbox phóng to Infographic (Trạm 5) */
-    function openLightbox() {
+    /* 8. Tự động xử lý tên ảnh dự phòng & Lightbox phóng to Infographic */
+    function handleImgFallback(img, fallbackId) {
+      if (!img.dataset.triedAlt) {
+        img.dataset.triedAlt = '1';
+        img.src = 'AI trong học tập.png';
+        return;
+      }
+      img.classList.add('hidden');
+      if (fallbackId) {
+        const fb = document.getElementById(fallbackId);
+        if (fb) fb.classList.remove('hidden');
+      }
+    }
+
+    function openLightbox(imgId = 'infographic-img', fallbackId = 'infographic-fallback') {
       const box = document.getElementById('lightbox-content');
-      const img = document.getElementById('infographic-img');
-      if (!img.classList.contains('hidden')) {
+      const img = document.getElementById(imgId);
+      if (img && !img.classList.contains('hidden')) {
         box.innerHTML = `<img src="${img.src}" alt="${img.alt}" class="w-full h-auto block" />`;
-      } else {
-        const fb = document.getElementById('infographic-fallback').cloneNode(true);
-        fb.removeAttribute('id');
-        fb.classList.remove('hidden');
-        box.innerHTML = '';
-        box.appendChild(fb);
+      } else if (fallbackId) {
+        const fbSource = document.getElementById(fallbackId);
+        if (fbSource) {
+          const fb = fbSource.cloneNode(true);
+          fb.removeAttribute('id');
+          fb.classList.remove('hidden');
+          box.innerHTML = '';
+          box.appendChild(fb);
+        }
       }
       document.getElementById('lightbox-modal').classList.add('open');
       document.body.style.overflow = 'hidden';
