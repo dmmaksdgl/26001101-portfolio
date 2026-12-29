@@ -232,6 +232,7 @@
 
     .print-url { display: none; }
     .print-only-header { display: none; }
+    .print-page-footer { display: none; }
 
     /* =====================================================================
        4. IN / XUẤT PDF (@media print) — HIỆN ĐỦ CẢ 3 TRANG LIÊN TIẾP
@@ -260,6 +261,16 @@
         margin-bottom: 14px;
         font-size: 9.5pt;
         color: #111827 !important;
+      }
+
+      .print-page-footer {
+        display: block !important;
+        margin-top: 16px;
+        padding-top: 8px;
+        border-top: 1px solid #9ca3af;
+        text-align: center;
+        font-size: 8.5pt;
+        color: #374151 !important;
       }
 
       /* Hiển thị đủ cả 3 trang SPA khi in */
@@ -619,6 +630,11 @@
         <button onclick="navigatePage('du-an')" class="btn-amber px-5 py-3 rounded-2xl text-sm flex items-center gap-2">
           <span>Khám phá 6 Dự án (Trang 2)</span><span>→</span>
         </button>
+      </div>
+
+      <!-- Chân trang khi in PDF (Trang 1) -->
+      <div class="print-page-footer">
+        ✨ Được hỗ trợ làm bởi <strong>Gemini</strong> · Liên hệ: <strong>26001101@hus.edu.vn</strong> · Khu Rừng Số — Trần Vũ Phong (26001101)
       </div>
     </section>
 
@@ -1055,6 +1071,11 @@
         <button onclick="navigatePage('gioi-thieu')" class="btn-moss px-4 py-2.5 rounded-2xl text-xs sm:text-sm">← Quay lại Giới thiệu</button>
         <button onclick="navigatePage('tong-ket')" class="btn-amber px-5 py-2.5 rounded-2xl text-xs sm:text-sm">Đi tới Tổng kết (Đỉnh Núi) →</button>
       </div>
+
+      <!-- Chân trang khi in PDF (Trang 2) -->
+      <div class="print-page-footer">
+        ✨ Được hỗ trợ làm bởi <strong>Gemini</strong> · Liên hệ: <strong>26001101@hus.edu.vn</strong> · Khu Rừng Số — Trần Vũ Phong (26001101)
+      </div>
     </section>
 
     <!-- ===================================================================
@@ -1150,6 +1171,11 @@
         <button onclick="navigatePage('du-an')" class="btn-moss px-4 py-2.5 rounded-2xl text-xs sm:text-sm">← Xem lại Các dự án</button>
         <button onclick="navigatePage('gioi-thieu')" class="btn-amber px-5 py-2.5 rounded-2xl text-xs sm:text-sm">Về Trang Giới thiệu</button>
       </div>
+
+      <!-- Chân trang khi in PDF (Trang 3) -->
+      <div class="print-page-footer">
+        ✨ Được hỗ trợ làm bởi <strong>Gemini</strong> · Liên hệ: <strong>26001101@hus.edu.vn</strong> · Khu Rừng Số — Trần Vũ Phong (26001101)
+      </div>
     </section>
 
   </main>
@@ -1160,15 +1186,22 @@
     <div id="lightbox-content" class="max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border-2 border-[#e8b84b]/75 bg-white"></div>
   </div>
 
+  <!-- FOOTER HIỂN THỊ Ở CUỐI MỌI TRANG TRÊN WEB -->
   <footer class="relative z-10 border-t border-[#2e5940] py-5 px-4 text-center text-xs txt-muted no-print">
-    🌿 <strong>Khu Rừng Số</strong> — Trần Vũ Phong (26001101) · K71 Cử nhân Khoa học Tài năng Hóa học · HUS – ĐHQGHN · <a href="mailto:26001101@hus.edu.vn" class="underline txt-amber font-mono-code">26001101@hus.edu.vn</a>
+    <div>
+      🌿 <strong>Khu Rừng Số</strong> — Trần Vũ Phong (26001101) · K71 Cử nhân Khoa học Tài năng Hóa học · HUS – ĐHQGHN
+    </div>
+    <div class="mt-1.5">
+      ✨ Được hỗ trợ làm bởi <strong>Gemini</strong> · Liên hệ:
+      <a href="mailto:26001101@hus.edu.vn" class="underline txt-amber font-mono-code font-semibold">26001101@hus.edu.vn</a>
+    </div>
   </footer>
 
   <!-- =====================================================================
        JAVASCRIPT SPA 3 TRANG + TƯƠNG TÁC READ-ONLY
        ===================================================================== -->
   <script>
-    /* 1. Điều hướng SPA 3 trang & đồng bộ URL hash */
+    /* 1. Điều hướng SPA 3 trang & đồng bộ URL hash (an toàn cho iframe Google Sites) */
     const VALID_PAGES = ['gioi-thieu', 'du-an', 'tong-ket'];
 
     function navigatePage(pageId, scrollTargetId) {
@@ -1178,7 +1211,9 @@
         document.getElementById(`tab-${p}`).classList.toggle('active', p === target);
       });
       if (window.location.hash !== `#${target}`) {
-        history.replaceState(null, '', `#${target}`);
+        try {
+          history.replaceState(null, '', `#${target}`);
+        } catch (e) {}
       }
       if (scrollTargetId) {
         setTimeout(() => scrollToId(scrollTargetId), 60);
